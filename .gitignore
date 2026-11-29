@@ -1,1 +1,6 @@
 .DS_Store
+__pycache__/
+*.py[cod]
+Taller3_Grupo_B5_Puerto/proyecto/datos/
+Guia_Estudio_Defensa_Taller3.pdf
+Manual_Paso_a_Paso_Taller3.pdf
