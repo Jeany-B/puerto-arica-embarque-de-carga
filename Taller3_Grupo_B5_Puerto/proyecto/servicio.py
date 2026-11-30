@@ -25,7 +25,7 @@ def reservar(op, recursos):
 
     def ejecutar():
         anterior = almacen.leer_op(op)
-        if anterior:
+        if anterior:  # operacion repetida o liberada antes de que llegara la reserva
             estado = anterior['estado']
             if estado == 'LIBERADO':
                 return error(409, 'op_liberada', 'la operacion ya fue liberada')
@@ -65,7 +65,7 @@ def liberar(op, recursos):
                 almacen.guardar_cupo(recurso, cupo + 1)
             actual['estado'] = 'LIBERADO'
             almacen.guardar_op(op, actual)
-        elif not actual:
+        elif not actual:  # si llega antes que reservar, queda anotada como LIBERADO
             almacen.guardar_op(op, {'estado': 'LIBERADO', 'recursos': list(recursos)})
         return 200, {'estado': 'LIBERADO'}
 

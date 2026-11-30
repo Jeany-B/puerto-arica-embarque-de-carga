@@ -37,7 +37,7 @@ def reenviar(metodo, ruta, cuerpo=None):
     except ServicioNoDisponible:
         codigo, datos = error(502, 'orquestador_no_disponible', 'El orquestador no responde')
     if isinstance(datos, dict):
-        datos['instancia'] = PUERTO
+        datos['instancia'] = PUERTO  # indica que puerto de gateway atendio la peticion
     return codigo, datos
 
 

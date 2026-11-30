@@ -19,6 +19,7 @@ def _candado(clave):
 def con_bloqueos(claves, funcion):
     """Toma TODAS las claves de la lista y recien ahi ejecuta funcion(). Devuelve lo que ella devuelva.
     Dos llamadas con claves en distinto orden no deben quedarse trabadas entre si."""
+    # orden fijo y sin repetidos para evitar interbloqueos entre reservas cruzadas
     candados = [_candado(clave) for clave in sorted(set(claves))]
     adquiridos = []
     try:

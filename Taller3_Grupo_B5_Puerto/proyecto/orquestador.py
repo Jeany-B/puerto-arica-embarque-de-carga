@@ -72,7 +72,7 @@ def registrar(evento):
 def difundir(entrada):
     """Manda el evento a todas las pantallas conectadas por WebSocket."""
     for conexion in app.conexiones():
-        # mini registra el socket antes de que al_conectar envíe el estado inicial.
+        # solo envia eventos sueltos cuando al_conectar ya mando el estado inicial
         if getattr(conexion, 'estado_enviado', False):
             conexion.enviar(entrada)
 
@@ -99,7 +99,7 @@ def llamar_paso(s, n, accion):
     """Ejecuta la accion ('reservar', 'liberar', 'emitir' o 'notificar') del paso n de la saga s.
     Devuelve 'OK', 'RECHAZO' o 'SIN_RESPUESTA' segun las reglas de arriba."""
     servicio = CFG['pasos'][n]['servicio']
-    cuerpo = {CAMPO_OP: s['op'], CAMPO_REC: [s['recursos'][min(n, 2)]]}
+    cuerpo = {CAMPO_OP: s['op'], CAMPO_REC: [s['recursos'][min(n, 2)]]}  # pasos 3 y 4 usan el 3er recurso
     try:
         codigo, _ = hablar(servicio, accion, cuerpo)
     except ServicioNoDisponible:
@@ -113,7 +113,7 @@ def correr_saga(s):
     op = s['op']
     pasos = CFG['pasos']
 
-    # FASE 1: ejecucion de los pasos en orden (solo si no hay un fallo previo registrado)
+    # fase 1: ejecucion de los pasos en orden si no hay un fallo registrado
     if s['fallo'] is None:
         for n, paso in enumerate(pasos):
             if s['pasos'][n]['estado'] == 'OK':
@@ -161,7 +161,7 @@ def correr_saga(s):
                 s['estado'] = 'COMPLETADA'
             return
 
-    # FASE 2: compensacion en orden inverso desde el paso fallado
+    # fase 2: compensacion en orden inverso desde el paso que fallo
     fallo = s['fallo']
     for n in range(fallo, -1, -1):
         paso = pasos[n]
@@ -169,6 +169,7 @@ def correr_saga(s):
         if not accion_comp:
             continue
         estado_paso = s['pasos'][n]['estado']
+        # si fallo por timeout (incierto), tambien se libera ese mismo paso antes que los anteriores
         if estado_paso == 'OK' or (n == fallo and s['incierto'] and estado_paso != 'COMPENSADO'):
             for intento in range(CFG['reintentos_comp']):
                 if intento > 0:
@@ -205,7 +206,7 @@ def recuperar():
                 continue
             try:
                 entrada = json.loads(texto)
-            except ValueError:
+            except ValueError:  # ignora una ultima linea cortada si el proceso murio escribiendo
                 truncada = True
                 continue
             validas.append(texto)

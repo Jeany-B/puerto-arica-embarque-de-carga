@@ -20,8 +20,8 @@ def medir(i):
     rtt = time.monotonic() - inicio
     recibido = time.time()
     if codigo != 200 or not isinstance(datos, dict) or not isinstance(datos.get('hora'), (int, float)):
-        raise ServicioNoDisponible('El servicio no entregó su hora')
-    return rtt, datos['hora'] + rtt / 2 - recibido
+        raise ServicioNoDisponible('El servicio no entrego su hora')
+    return rtt, datos['hora'] + rtt / 2 - recibido  # hora estimada del servicio menos hora local
 
 
 def estimar(muestras):
