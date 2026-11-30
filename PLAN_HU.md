@@ -113,14 +113,4 @@ Como cliente, quiero consultar el desenlace de mi operación después de una ca�
 | HU-11 · Entregar una versión reproducible | HU-03 · Atender reservas simultáneas sin sobreventa ni interbloqueos<br>HU-05 · Seguir el embarque y recuperar eventos perdidos<br>HU-06 · Estimar el desfase horario de cada servicio<br>HU-09 · Retomar una saga tras reiniciar el orquestador<br>HU-10 · Explicar las decisiones | La corrida final debe acreditar concurrencia, reconexión, relojes y recuperación sobre el flujo integrado. La entrega incluye el README revisado. |
 | HU-12 · Defender el sistema en vivo | HU-11 · Entregar una versión reproducible | La demostración se realiza con la misma versión verificada que se entrega al docente. |
 
-## Calendario propuesto
-
-| Fechas | Hito comprobable |
-|---|---|
-| 27 nov. al 2 dic. | José prueba los servicios directamente. Jeany valida el gateway. Álvaro prepara la ejecución de pasos según la configuración. Jeany y Álvaro acuerdan los eventos de éxito, fallo y compensación que usará la recuperación. |
-| 3 al 7 dic. | Integrar primero el embarque exitoso y luego rechazo, timeout y concurrencia. Conectar la pantalla y comprobar que lo emitido coincide con la bitácora. |
-| 8 al 10 dic. | Verificar reinicio, reconexión y Cristian. Hacer una primera corrida completa y revisar juntos las fallas pendientes. |
-| 11 y 12 dic. | Corregir los casos pendientes, completar el README, ensayar la defensa y generar la salida con la versión final. |
-| 13 y 14 dic. | El domingo 13 queda como margen para verificar y enviar antes de las 23:59. El lunes 14 se presenta esa misma versión en la defensa. |
-
 **Referencias del curso.** Contrato, secuencia de pasos, módulo Cristian y verificaciones en el [enunciado técnico](Taller3_Grupo_B5_Puerto/Taller3_Enunciado_Tecnico.pdf). Plazos, correo, commits y dinámica de defensa en las [instrucciones generales](Taller3_Grupo_B5_Puerto/Taller3_Instrucciones_Generales.pdf).
