@@ -27,9 +27,9 @@ Los demás archivos ya vienen resueltos y no se modifican (`mini.py`, `almacen.p
 
 ## Integrantes y reparto
 
-- **José:** operaciones de los servicios (`reservar`, `liberar`, `emitir`, `notificar`), idempotencia por `id_embarque` en `servicio.py` y bloqueo ordenado por claves en `bloqueo.py` (HU-01 a HU-03).
-- **Jeany:** validación y reenvío en `gateway.py`, sincronización de relojes en `reloj_cristian.py`, y funciones `registrar`, `difundir` y `al_conectar` en `orquestador.py` (HU-04 a HU-06).
-- **Álvaro:** ejecución de pasos, reintentos, compensación inversa y recuperación desde bitácora en `llamar_paso`, `correr_saga` y `recuperar` de `orquestador.py` (HU-07 a HU-09).
+- **José Escalante:** operaciones de los servicios (`reservar`, `liberar`, `emitir`, `notificar`), idempotencia por `id_embarque` en `servicio.py` y bloqueo ordenado por claves en `bloqueo.py` (HU-01 a HU-03).
+- **Jeany Aravena:** validación y reenvío en `gateway.py`, sincronización de relojes en `reloj_cristian.py`, y funciones `registrar`, `difundir` y `al_conectar` en `orquestador.py` (HU-04 a HU-06).
+- **Álvaro Guarachi:** ejecución de pasos, reintentos, compensación inversa y recuperación desde bitácora en `llamar_paso`, `correr_saga` y `recuperar` de `orquestador.py` (HU-07 a HU-09).
 
 ## Saga, commit en dos fases y particiones de red
 
